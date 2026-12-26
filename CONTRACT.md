@@ -1,0 +1,27 @@
+# Edge VM inputs
+
+Set `TF_CLOUD_HOSTNAME`, `TF_CLOUD_ORGANIZATION`, and `TF_WORKSPACE` privately.
+
+- `proxmox_kv_mount` and `proxmox_secret_path` select the KV v2 record with
+  `PROXMOX_VE_ENDPOINT`, `PROXMOX_VE_API_TOKEN`, and optional `PROXMOX_VE_INSECURE`.
+- `object_storage_kv_mount` and `object_storage_secret_path` select the KV v2
+  record with `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, and `S3_SECRET_ACCESS_KEY`.
+- `deployment_bucket` and `deployment_key` identify the private JSON document.
+  Reserve a separate `inventory_bucket` and `inventory_key` pair for Ansible.
+
+The document requires `domain`, `nodes.<node_name>.role`, and
+`isolated_networks.<network_key>.vlan`. Set `network_key` and `deployment_section`
+as workspace variables. The selected section requires these fields.
+
+- `hosts`: exactly one role key with `vm_id`, `node_name`, `datastore_id`,
+  `bridge`, `mac_address`, `ssh_user`, `ssh_public_key`, and:
+  - `image_id`: a Debian cloud image of type `import`.
+  - `ipv4_address`: one IPv4 address with a prefix length.
+  - `ipv4_gateway`: an address inside that subnet.
+  - `dns_server`: one IPv4 address.
+- `ingress`: list of `protocol`, `port`, and IPv4 `source_cidr` (/32). Include the
+  configuration runner explicitly.
+- `private_egress`: list of `protocol`, `port`, and RFC 1918 `dest_cidr` (/32).
+- `public_egress`: list of `protocol` and `port`.
+
+Use `tcp` or `udp` and one integer port per rule. Use `[]` for an empty list.
