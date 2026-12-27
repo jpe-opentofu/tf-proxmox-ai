@@ -1,0 +1,29 @@
+name: CI Gate
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  gate:
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: write
+    uses: JacobPEvans/.github/.github/workflows/_ci-gate.yml@v1
+    with:
+      profile: tofu
+      filters: |
+        terraform:
+          - "**.tf"
+          - "**.tofu"
+          - "**.tftest.hcl"
+          - "**/*.tfvars"
+          - ".tflint.hcl"
+      tofu_ci: true
+      tofu_working_directories: '["."]'
+      tofu_test: true
