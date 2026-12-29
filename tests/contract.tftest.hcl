@@ -6,7 +6,6 @@ variables {
     a = {
       vm_id          = 101
       node_name      = "n"
-      image_id       = "test:import/debian.qcow2"
       datastore_id   = "test"
       bridge         = "test"
       vlan_id        = 123
@@ -80,7 +79,8 @@ run "default_deny_and_ordered_exceptions" {
       proxmox_virtual_environment_vm.edge["a"].disk[1].serial == "edge-data" &&
       !proxmox_virtual_environment_vm.edge["a"].disk[1].backup &&
       proxmox_virtual_environment_vm.edge["a"].stop_on_destroy &&
-      proxmox_virtual_environment_vm.edge["a"].disk[0].import_from == var.hosts.a.image_id &&
+      proxmox_virtual_environment_vm.edge["a"].disk[0].import_from == "local:import/debian-13-genericcloud-amd64-20261217-2695.qcow2" &&
+      proxmox_download_file.debian["a"].node_name == var.hosts.a.node_name &&
       proxmox_virtual_environment_vm.edge["a"].initialization[0].user_account[0].keys[0] == var.hosts.a.ssh_public_key &&
       output.ansible_inventory.docker_vms["a-101"].ansible_user == var.hosts.a.ssh_user &&
       output.ansible_inventory.docker_vms["a-101"].model_api_base == var.hosts.a.model_api_base &&
@@ -115,7 +115,6 @@ run "reject_second_guest" {
     hosts = { for name, id in { a = 101, b = 102 } : name => {
       vm_id          = id
       node_name      = "n"
-      image_id       = "test:import/debian.qcow2"
       datastore_id   = "test"
       bridge         = "test"
       vlan_id        = 123

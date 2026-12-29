@@ -17,7 +17,6 @@ as workspace variables. The selected section requires these fields.
 
 - `hosts`: exactly one role key with `vm_id`, `node_name`, `datastore_id`,
   `bridge`, `mac_address`, `ssh_user`, `ssh_public_key`, and:
-  - `image_id`: a Debian cloud image of type `import`.
   - `ipv4_address`: one IPv4 address with a prefix length.
   - `ipv4_gateway`: an address inside that subnet.
   - `dns_server`: one IPv4 address.

@@ -3,7 +3,6 @@ variable "hosts" {
   type = map(object({
     vm_id          = number
     node_name      = string
-    image_id       = string
     datastore_id   = string
     bridge         = string
     vlan_id        = number
@@ -20,7 +19,7 @@ variable "hosts" {
     condition = length(var.hosts) == 1 && alltrue([for name, host in var.hosts :
       host.vm_id >= 100 && floor(host.vm_id) == host.vm_id &&
       can(regex("^[a-z]([a-z0-9-]*[a-z0-9])?$", name)) && length("${name}-${host.vm_id}") <= 63 &&
-      trimspace(host.node_name) != "" && trimspace(host.image_id) != "" &&
+      trimspace(host.node_name) != "" &&
       trimspace(host.datastore_id) != "" && trimspace(host.bridge) != "" &&
       host.vlan_id >= 1 && host.vlan_id <= 4094 && floor(host.vlan_id) == host.vlan_id &&
       can(regex("^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$", host.mac_address)) &&

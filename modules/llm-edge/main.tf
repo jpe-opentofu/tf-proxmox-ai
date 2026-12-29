@@ -8,6 +8,20 @@ locals {
   ])
 }
 
+resource "proxmox_download_file" "debian" {
+  for_each = var.hosts
+
+  content_type       = "import"
+  datastore_id       = "local"
+  node_name          = each.value.node_name
+  file_name          = "debian-13-genericcloud-amd64-20261217-2695.qcow2"
+  url                = "https://cloud.debian.org/images/cloud/trixie/20261217-2695/debian-13-genericcloud-amd64-20261217-2695.qcow2"
+  checksum           = "95353a3ba8480eb3560ccbb6cff82738d9d0fb066cc30fff9ce8d6978468f8cb82d5b935b8f150d3f481f33dba62be6b2236e7a79111e33569762269867a2e42"
+  checksum_algorithm = "sha512"
+  # Debian removes old builds from its server; an existing file needs no second look there.
+  overwrite = false
+}
+
 resource "proxmox_virtual_environment_vm" "edge" {
   for_each = var.hosts
 
@@ -30,7 +44,7 @@ resource "proxmox_virtual_environment_vm" "edge" {
   }
   disk {
     datastore_id = each.value.datastore_id
-    import_from  = each.value.image_id
+    import_from  = "local:import/${proxmox_download_file.debian[each.key].file_name}"
     interface    = "scsi0"
     size         = 20
   }
