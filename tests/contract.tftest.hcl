@@ -75,6 +75,9 @@ run "default_deny_and_ordered_exceptions" {
       proxmox_virtual_environment_vm.edge["a"].cpu[0].cores == 2 &&
       proxmox_virtual_environment_vm.edge["a"].memory[0].dedicated == 4096 &&
       proxmox_virtual_environment_vm.edge["a"].disk[0].size == 20 &&
+      proxmox_virtual_environment_vm.edge["a"].disk[1].size == 20 &&
+      proxmox_virtual_environment_vm.edge["a"].disk[1].serial == "edge-data" &&
+      !proxmox_virtual_environment_vm.edge["a"].disk[1].backup &&
       proxmox_virtual_environment_vm.edge["a"].stop_on_destroy &&
       proxmox_virtual_environment_vm.edge["a"].disk[0].import_from == var.hosts.a.image_id &&
       proxmox_virtual_environment_vm.edge["a"].initialization[0].user_account[0].keys[0] == var.hosts.a.ssh_public_key &&

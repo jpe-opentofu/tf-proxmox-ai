@@ -24,4 +24,7 @@ as workspace variables. The selected section requires these fields.
 - `private_egress`: list of `protocol`, `port`, and RFC 1918 `dest_cidr` (/32).
 - `public_egress`: list of `protocol` and `port`.
 
+The VM has a system disk and a separate data disk, both on `datastore_id`. The guest finds the
+data disk by its serial number `edge-data`.
+
 Use `tcp` or `udp` and one integer port per rule. Use `[]` for an empty list.

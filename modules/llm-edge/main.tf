@@ -34,6 +34,14 @@ resource "proxmox_virtual_environment_vm" "edge" {
     interface    = "scsi0"
     size         = 20
   }
+  # Holds only the database, which the configuration can build again, so it stays out of backups.
+  disk {
+    datastore_id = each.value.datastore_id
+    interface    = "scsi1"
+    size         = 20
+    serial       = "edge-data"
+    backup       = false
+  }
   initialization {
     datastore_id = each.value.datastore_id
     dns {
