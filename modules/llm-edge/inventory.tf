@@ -1,6 +1,6 @@
 locals {
   inventory = {
-    vms = {
+    docker_vms = {
       for name, host in var.hosts : local.guest_names[name] => {
         hostname           = local.guest_names[name]
         fqdn               = "${local.guest_names[name]}.${var.domain}"
@@ -20,7 +20,7 @@ locals {
     domain     = var.domain
     containers = {}
     constants  = {}
-    docker_vms = {}
+    vms        = {}
     ingress    = []
   }
 }

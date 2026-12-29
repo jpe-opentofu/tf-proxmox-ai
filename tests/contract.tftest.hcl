@@ -49,7 +49,7 @@ run "default_deny_and_ordered_exceptions" {
       proxmox_virtual_environment_vm.edge["a"].initialization[0].ip_config[0].ipv4[0].gateway == var.hosts.a.ipv4_gateway &&
       proxmox_virtual_environment_vm.edge["a"].initialization[0].dns[0].servers == tolist([var.hosts.a.dns_server]) &&
       !proxmox_virtual_environment_firewall_options.edge["a"].dhcp &&
-      output.ansible_inventory.vms["a-101"].ip == split("/", var.hosts.a.ipv4_address)[0]
+      output.ansible_inventory.docker_vms["a-101"].ip == split("/", var.hosts.a.ipv4_address)[0]
     )
     error_message = "The VM and inventory must use the assigned static IPv4 address and DNS server without DHCP."
   }
@@ -81,7 +81,7 @@ run "default_deny_and_ordered_exceptions" {
       proxmox_virtual_environment_vm.edge["a"].stop_on_destroy &&
       proxmox_virtual_environment_vm.edge["a"].disk[0].import_from == var.hosts.a.image_id &&
       proxmox_virtual_environment_vm.edge["a"].initialization[0].user_account[0].keys[0] == var.hosts.a.ssh_public_key &&
-      output.ansible_inventory.vms["a-101"].ansible_user == var.hosts.a.ssh_user &&
+      output.ansible_inventory.docker_vms["a-101"].ansible_user == var.hosts.a.ssh_user &&
       length(output.ansible_inventory.nodes) == 1
     )
     error_message = "The guest must use the assigned image and key, fixed capacity, and scoped SSH inventory."

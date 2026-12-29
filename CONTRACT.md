@@ -7,7 +7,9 @@ Set `TF_CLOUD_HOSTNAME`, `TF_CLOUD_ORGANIZATION`, and `TF_WORKSPACE` privately.
 - `object_storage_kv_mount` and `object_storage_secret_path` select the KV v2
   record with `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, and `S3_SECRET_ACCESS_KEY`.
 - `deployment_bucket` and `deployment_key` identify the private JSON document.
-  Reserve a separate `inventory_bucket` and `inventory_key` pair for Ansible.
+  `inventory_bucket` is the bucket of the published base inventory, and `inventory_key` starts with
+  `ansible_inventory/`: the shared Ansible loader merges `docker_vms` from there. It logs in as `debian`,
+  so `ssh_user` is `debian`.
 
 The document requires `domain`, `nodes.<node_name>.role`, and
 `isolated_networks.<network_key>.vlan`. Set `network_key` and `deployment_section`
