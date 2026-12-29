@@ -13,6 +13,7 @@ variable "hosts" {
     dns_server     = string
     ssh_user       = string
     ssh_public_key = string
+    model_api_base = string
   }))
 
   validation {
@@ -27,9 +28,10 @@ variable "hosts" {
       can(cidrnetmask("${host.ipv4_gateway}/32")) &&
       try(cidrcontains(host.ipv4_address, host.ipv4_gateway), false) &&
       can(cidrnetmask("${host.dns_server}/32")) &&
+      can(regex("^https?://[^/[:space:]]+/v1$", host.model_api_base)) &&
       trimspace(host.ssh_user) != "" && can(regex("^(ssh-|ecdsa-|sk-)[^[:space:]]+ [A-Za-z0-9+/]+=*( [^\r\n]*)?$", trimspace(host.ssh_public_key)))
     ])
-    error_message = "Supply exactly one valid VM assignment with a tagged interface, static IPv4 address, in-subnet gateway, DNS server, and one SSH public key."
+    error_message = "Supply exactly one valid VM assignment with a tagged interface, static IPv4 address, in-subnet gateway, DNS server, model API address, and one SSH public key."
   }
 }
 

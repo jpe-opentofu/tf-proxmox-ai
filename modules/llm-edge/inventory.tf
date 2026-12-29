@@ -11,6 +11,7 @@ locals {
         tags               = [name]
         ansible_connection = "ssh"
         ansible_user       = host.ssh_user
+        model_api_base     = host.model_api_base
       }
     }
     nodes = {

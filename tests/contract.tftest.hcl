@@ -16,6 +16,7 @@ variables {
       dns_server     = "192.0.2.53"
       ssh_user       = "fixture"
       ssh_public_key = "ssh-ed25519 Zml4dHVyZQ=="
+      model_api_base = "http://192.0.2.30:8443/v1"
     }
   }
   ingress          = [{ protocol = "tcp", port = 49152, source_cidr = cidrsubnet("192.0.2.0/24", 8, 1) }]
@@ -82,6 +83,7 @@ run "default_deny_and_ordered_exceptions" {
       proxmox_virtual_environment_vm.edge["a"].disk[0].import_from == var.hosts.a.image_id &&
       proxmox_virtual_environment_vm.edge["a"].initialization[0].user_account[0].keys[0] == var.hosts.a.ssh_public_key &&
       output.ansible_inventory.docker_vms["a-101"].ansible_user == var.hosts.a.ssh_user &&
+      output.ansible_inventory.docker_vms["a-101"].model_api_base == var.hosts.a.model_api_base &&
       length(output.ansible_inventory.nodes) == 1
     )
     error_message = "The guest must use the assigned image and key, fixed capacity, and scoped SSH inventory."
@@ -123,6 +125,7 @@ run "reject_second_guest" {
       dns_server     = "192.0.2.53"
       ssh_user       = "fixture"
       ssh_public_key = "ssh-ed25519 Zml4dHVyZQ=="
+      model_api_base = "http://192.0.2.30:8443/v1"
     } }
   }
   expect_failures = [var.hosts]

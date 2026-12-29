@@ -21,6 +21,7 @@ as workspace variables. The selected section requires these fields.
   - `ipv4_address`: one IPv4 address with a prefix length.
   - `ipv4_gateway`: an address inside that subnet.
   - `dns_server`: one IPv4 address.
+  - `model_api_base`: address of the model server ending in `/v1`; Ansible reads it from the inventory.
 - `ingress`: list of `protocol`, `port`, and IPv4 `source_cidr` (/32). Include the
   configuration runner explicitly.
 - `private_egress`: list of `protocol`, `port`, and RFC 1918 `dest_cidr` (/32).
