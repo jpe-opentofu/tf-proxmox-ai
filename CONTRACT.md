@@ -6,8 +6,9 @@ Set `TF_CLOUD_HOSTNAME`, `TF_CLOUD_ORGANIZATION`, and `TF_WORKSPACE` privately.
   `PROXMOX_VE_ENDPOINT`, `PROXMOX_VE_API_TOKEN`, and optional `PROXMOX_VE_INSECURE`.
 - `object_storage_kv_mount` and `object_storage_secret_path` select the KV v2
   record with `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, and `S3_SECRET_ACCESS_KEY`.
-- `deployment_bucket` and `deployment_key` identify the private JSON document.
-  `inventory_bucket` is the bucket of the published base inventory, and `inventory_key` starts with
+- `deployment_kv_mount` and `deployment_kv_path` select the KV v2 record whose `json` field is the private
+  desired-state document; the defaults match the other roots.
+- `inventory_bucket` is the bucket of the published base inventory, and `inventory_key` starts with
   `ansible_inventory/`: the shared Ansible loader merges `docker_vms` from there. It logs in as `debian`,
   so `ssh_user` is `debian`.
 

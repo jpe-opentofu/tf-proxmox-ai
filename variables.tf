@@ -47,30 +47,21 @@ variable "inventory_key" {
   description = "Dedicated private inventory object key for this guest."
   type        = string
   validation {
-    condition = (
-      can(regex("^[a-zA-Z0-9_/-]+\\.json$", var.inventory_key)) &&
-      (var.inventory_bucket != var.deployment_bucket || var.inventory_key != var.deployment_key)
-    )
-    error_message = "Inventory must use a dedicated JSON object key."
+    condition     = can(regex("^ansible_inventory/[a-zA-Z0-9_/-]+\\.json$", var.inventory_key))
+    error_message = "Inventory must use a dedicated JSON object key under ansible_inventory/."
   }
 }
 
-variable "deployment_bucket" {
-  description = "Existing private bucket holding the desired-state object."
+variable "deployment_kv_mount" {
+  description = "OpenBao KV v2 mount holding the desired-state document."
   type        = string
-  validation {
-    condition     = trimspace(var.deployment_bucket) != ""
-    error_message = "A desired-state bucket is required."
-  }
+  default     = "config"
 }
 
-variable "deployment_key" {
-  description = "Object key of the private desired-state JSON object."
+variable "deployment_kv_path" {
+  description = "Path of the desired-state document within the KV mount; the document is the json field."
   type        = string
-  validation {
-    condition     = trimspace(var.deployment_key) != ""
-    error_message = "A desired-state object key is required."
-  }
+  default     = "iac/deployment"
 }
 
 variable "deployment_section" {

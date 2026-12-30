@@ -67,16 +67,16 @@ provider "aws" {
   }
 }
 
-data "aws_s3_object" "deployment" {
-  bucket = var.deployment_bucket
-  key    = var.deployment_key
+data "vault_kv_secret_v2" "deployment" {
+  mount = var.deployment_kv_mount
+  name  = var.deployment_kv_path
 
   lifecycle {
     postcondition {
       condition = (
-        can(jsondecode(self.body)[var.deployment_section].hosts) &&
-        can(jsondecode(self.body).isolated_networks[var.network_key].vlan) &&
-        can(jsondecode(self.body).domain) && can(jsondecode(self.body).nodes)
+        can(jsondecode(self.data["json"])[var.deployment_section].hosts) &&
+        can(jsondecode(self.data["json"]).isolated_networks[var.network_key].vlan) &&
+        can(jsondecode(self.data["json"]).domain) && can(jsondecode(self.data["json"]).nodes)
       )
       error_message = "The desired-state object must provide hosts, a network VLAN, a DNS domain, and parent-node metadata."
     }
@@ -84,7 +84,8 @@ data "aws_s3_object" "deployment" {
 }
 
 locals {
-  deployment = jsondecode(data.aws_s3_object.deployment.body)
+  # The document is non-secret configuration, so the KV read is unmarked.
+  deployment = jsondecode(nonsensitive(data.vault_kv_secret_v2.deployment.data["json"]))
   section    = local.deployment[var.deployment_section]
 }
 
