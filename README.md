@@ -1,7 +1,7 @@
 # Proxmox AI tier
 
-This OpenTofu root owns the guest resources assigned to the `ai` tier and
-their per-guest firewall settings. Shared infrastructure is managed by its
+This OpenTofu root owns the one guest assigned to the `ai` tier and its
+firewall settings. Shared infrastructure is managed by its
 own state unit.
 
 ## Installation
