@@ -1,25 +1,30 @@
-# Proxmox Ai Tier
+# Proxmox AI tier
 
-This OpenTofu root owns guest resources assigned to the `ai` tier and
+This OpenTofu root owns the guest resources assigned to the `ai` tier and
 their per-guest firewall settings. Shared infrastructure is managed by its
 own state unit.
 
-## State workspace
+## Installation
 
-The root uses the `tf-proxmox-ai` cloud workspace. Set
-`TF_CLOUD_ORGANIZATION` and `TF_CLOUD_HOSTNAME` in the execution environment;
-credentials do not belong in repository files.
-
-## Plan
-
-The execution environment must provide access to the desired-state document,
-object storage, and the Proxmox API. Initialize and review a speculative plan
-with:
+Set `TF_CLOUD_ORGANIZATION`, `TF_CLOUD_HOSTNAME`, and `TF_WORKSPACE=tf-proxmox-ai` in the
+execution environment; credentials do not belong in repository files.
+[CONTRACT.md](CONTRACT.md) lists the records and values that the root reads.
 
 ```sh
 tofu init
+```
+
+## Usage
+
+Review a speculative plan:
+
+```sh
 tofu plan
 ```
 
-This stack publishes its inventory to a tier-specific object key and does not
-own shared infrastructure resources.
+The tests need no login:
+
+```sh
+tofu init -backend=false
+tofu test
+```

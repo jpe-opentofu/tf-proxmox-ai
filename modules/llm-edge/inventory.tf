@@ -34,9 +34,3 @@ resource "aws_s3_object" "inventory" {
 
   depends_on = [proxmox_virtual_environment_firewall_rules.edge]
 }
-
-output "ansible_inventory" {
-  description = "Private Ansible inventory for the assigned virtual machine."
-  value       = local.inventory
-  sensitive   = true
-}
