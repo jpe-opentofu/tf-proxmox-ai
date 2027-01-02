@@ -1,7 +1,5 @@
 # OpenTofu. Only the lock file of the root counts.
 .terraform/
-.aws/
-deployment.json
 modules/**/.terraform.lock.hcl
 *.tfstate
 *.tfstate.*
@@ -10,7 +8,7 @@ modules/**/.terraform.lock.hcl
 crash.log
 *override.tf*
 
-# Environment files and keys
+# Environment files, keys and private settings
 .env
 .env.*
 *.pem
@@ -22,6 +20,17 @@ id_*
 *_ecdsa*
 *_ed25519*
 *.crt
+.terraformrc
+terraform.rc
+.aws/
+*.aws
+.mcp.json
+deployment.json
+*_LOCAL.md
+*.local.*
+SECRETS_SETUP.md
+docs/DOPPLER.md
+docs/secrets-management.md
 
 # Local state
 .direnv/
