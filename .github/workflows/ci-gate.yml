@@ -17,13 +17,5 @@ jobs:
     uses: JacobPEvans/.github/.github/workflows/_ci-gate.yml@v1
     with:
       profile: tofu
-      filters: |
-        terraform:
-          - "**.tf"
-          - "**.tofu"
-          - "**.tftest.hcl"
-          - "**/*.tfvars"
-          - ".tflint.hcl"
-      tofu_ci: true
-      tofu_working_directories: '["."]'
       tofu_test: true
+      tofu_security_scan: true

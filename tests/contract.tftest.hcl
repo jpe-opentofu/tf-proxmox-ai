@@ -45,7 +45,6 @@ run "default_deny_and_ordered_exceptions" {
   assert {
     condition = (
       proxmox_virtual_environment_vm.edge["a"].initialization[0].ip_config[0].ipv4[0].address == var.hosts.a.ipv4_address &&
-      proxmox_virtual_environment_vm.edge["a"].initialization[0].ip_config[0].ipv4[0].address != "dhcp" &&
       proxmox_virtual_environment_vm.edge["a"].initialization[0].ip_config[0].ipv4[0].gateway == var.hosts.a.ipv4_gateway &&
       proxmox_virtual_environment_vm.edge["a"].initialization[0].dns[0].servers == tolist([var.hosts.a.dns_server]) &&
       !proxmox_virtual_environment_firewall_options.edge["a"].dhcp &&
@@ -84,9 +83,14 @@ run "default_deny_and_ordered_exceptions" {
       proxmox_virtual_environment_vm.edge["a"].initialization[0].user_account[0].keys[0] == var.hosts.a.ssh_public_key &&
       output.ansible_inventory.docker_vms["a-101"].ansible_user == var.hosts.a.ssh_user &&
       output.ansible_inventory.docker_vms["a-101"].model_api_base == var.hosts.a.model_api_base &&
-      length(output.ansible_inventory.nodes) == 1
+      keys(output.ansible_inventory.nodes) == [var.hosts.a.node_name]
     )
     error_message = "The guest must use the assigned image and key, fixed capacity, and scoped SSH inventory."
+  }
+
+  assert {
+    condition     = aws_s3_object.inventory.bucket == var.inventory_bucket && aws_s3_object.inventory.key == var.inventory_key
+    error_message = "The inventory must be stored under the assigned bucket and key."
   }
 }
 

@@ -1,11 +1,7 @@
-.direnv/
-.docs
 .git/
 .terraform/
-.terragrunt-cache/
-vault-secrets/
-*.log
-.codegraph
-.omo/
+.direnv/
 .worktrees/
 worktrees/
+*.log
+vault-secrets/

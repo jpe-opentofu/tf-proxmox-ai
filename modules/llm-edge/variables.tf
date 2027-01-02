@@ -52,7 +52,7 @@ variable "private_egress" {
   validation {
     condition = alltrue([for rule in var.private_egress :
       can(cidrnetmask(rule.dest_cidr)) && endswith(rule.dest_cidr, "/32") &&
-      try(anytrue([for subnet in local.rfc1918 : cidrcontains(subnet, cidrhost(rule.dest_cidr, 0))]), false) &&
+      try(anytrue([for subnet in local.rfc1918 : cidrcontains(subnet, rule.dest_cidr)]), false) &&
       contains(["tcp", "udp"], rule.protocol) && rule.port >= 1 && rule.port <= 65535 && floor(rule.port) == rule.port
     ])
     error_message = "Each private rule requires an RFC 1918 IPv4 /32 destination, TCP or UDP, and one valid port."

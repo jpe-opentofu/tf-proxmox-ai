@@ -1,24 +1,3 @@
-terraform {
-  required_version = ">= 1.11"
-  cloud {
-    workspaces {}
-  }
-  required_providers {
-    proxmox = {
-      source  = "bpg/proxmox"
-      version = "0.127.0"
-    }
-    aws = {
-      source  = "hashicorp/aws"
-      version = "6.75.0"
-    }
-    vault = {
-      source  = "hashicorp/vault"
-      version = "5.14.0"
-    }
-  }
-}
-
 provider "vault" {
   skip_child_token = true
 }
@@ -67,6 +46,7 @@ provider "aws" {
   }
 }
 
+# The document decides resource arguments, so the read cannot be ephemeral.
 data "vault_kv_secret_v2" "deployment" {
   mount = var.deployment_kv_mount
   name  = var.deployment_kv_path
@@ -74,11 +54,14 @@ data "vault_kv_secret_v2" "deployment" {
   lifecycle {
     postcondition {
       condition = (
-        can(jsondecode(self.data["json"])[var.deployment_section].hosts) &&
+        alltrue([
+          for key in ["hosts", "ingress", "private_egress", "public_egress"] :
+          can(jsondecode(self.data["json"])[var.deployment_section][key])
+        ]) &&
         can(jsondecode(self.data["json"]).isolated_networks[var.network_key].vlan) &&
         can(jsondecode(self.data["json"]).domain) && can(jsondecode(self.data["json"]).nodes)
       )
-      error_message = "The desired-state object must provide hosts, a network VLAN, a DNS domain, and parent-node metadata."
+      error_message = "The desired-state object must provide hosts, the three rule lists, a network VLAN, a DNS domain, and parent-node metadata."
     }
   }
 }
@@ -102,10 +85,4 @@ module "llm_edge" {
   domain           = local.deployment.domain
   inventory_bucket = var.inventory_bucket
   inventory_key    = var.inventory_key
-}
-
-output "ansible_inventory" {
-  description = "Private Ansible inventory for the assigned virtual machine."
-  value       = module.llm_edge.ansible_inventory
-  sensitive   = true
 }

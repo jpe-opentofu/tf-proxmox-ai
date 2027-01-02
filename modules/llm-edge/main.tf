@@ -29,9 +29,7 @@ resource "proxmox_virtual_environment_vm" "edge" {
   node_name       = each.value.node_name
   vm_id           = each.value.vm_id
   tags            = [each.key]
-  started         = true
   stop_on_destroy = true
-  on_boot         = true
 
   cpu {
     cores = 2
